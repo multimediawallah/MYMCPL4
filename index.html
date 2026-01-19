@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYMCPL Season 4 | The Official Experience</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Teko:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --brand-blue: #00d4ff;
+            --brand-red: #ff004c;
+            --brand-gold: #ffd700;
+            --glass-surface: rgba(20, 20, 20, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #000;
+            color: var(--text-primary);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- FIXED BACKGROUND PARALLAX --- */
+        .bg-layer {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background-image: url('https://i.postimg.cc/3wnhqz0Q/backgroun.jpg');
+            background-size: cover;
+            background-position: center;
+            /* Dark overlay to make text pop */
+            filter: brightness(0.4) contrast(1.1);
+            transform: scale(1.1); /* Slight zoom for parallax movement */
+        }
+
+        /* --- UTILITY CLASSES --- */
+        .glass-panel {
+            background: var(--glass-surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+        }
+
+        .teko-font {
+            font-family: 'Teko', sans-serif;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to bottom, #fff, #aaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- HEADER / NAV --- */
+        nav {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .top-logo { height: 60px; width: auto; object-fit: contain; }
+        .vvip-badge {
+            background: var(--brand-gold);
+            color: #000;
+            padding: 5px 15px;
+            font-family: 'Teko', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 4px;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 1rem 4rem 1rem;
+            position: relative;
+        }
+
+        .hero-logo {
+            width: 300px;
+            max-width: 80%;
+            filter: drop-shadow(0 0 30px rgba(255,255,255,0.2));
+            margin-bottom: 2rem;
+        }
+
+        .event-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .season-badge {
+            font-size: 2rem;
+            letter-spacing: 5px;
+            color: var(--brand-blue);
+            margin-bottom: 3rem;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        /* Hero Info Cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .info-card {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s ease;
+        }
+        .info-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.1); }
+        .info-card i { font-size: 1.5rem; color: var(--brand-gold); }
+
+        /* --- CELEBRITY BATTLE SECTION --- */
+        .showdown-section {
+            position: relative;
+            padding: 6rem 0;
+            overflow: hidden;
+        }
+
+        .split-stage {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        .talent-card {
+            position: relative;
+            height: 600px;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            transition: transform 0.4s ease;
+        }
+
+        /* Lighting effects */
+        .talent-card.left { background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0,0,0,0.8)); border: 1px solid rgba(0, 212, 255, 0.3); }
+        .talent-card.right { background: linear-gradient(225deg, rgba(255, 0, 76, 0.2), rgba(0,0,0,0.8)); border: 1px solid rgba(255, 0, 76, 0.3); }
+
+        .talent-img {
+            position: absolute;
+            bottom: 0;
+            height: 95%; /* Make them pop up from bottom */
+            width: auto;
+            max-width: 120%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+        }
+
+        .talent-card.left .talent-img { left: -10%; }
+        .talent-card.right .talent-img { right: -10%; }
+
+        .talent-info {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+            width: 100%;
+            background: linear-gradient(to top, #000 0%, transparent 100%);
+        }
+
+        .talent-role {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+
+        .talent-name {
+            font-size: 3.5rem;
+            color: #fff;
+        }
+
+        /* --- COMING SOON SECTION --- */
+        .timeline-section {
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .mystery-box {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem;
+            border: 2px dashed rgba(255,255,255,0.2);
+            border-radius: 20px;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .pulse-dot {
+            height: 15px; width: 15px;
+            background-color: var(--brand-red);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* --- SPONSORS --- */
+        .sponsors-section {
+            padding: 4rem 2rem 8rem 2rem;
+            background: linear-gradient(to top, #000, transparent);
+        }
+
+        .section-header {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--brand-gold);
+        }
+
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* White tiles to normalize JPG logos */
+        .sponsor-tile {
+            background: #fff; 
+            border-radius: 12px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sponsor-tile img {
+            max-width: 90%;
+            max-height: 80%;
+            object-fit: contain;
+        }
+
+        .sponsor-tile:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255,255,255,0.3); }
+
+        .sponsor-caption {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            background: #000;
+            color: #fff;
+            font-size: 0.6rem;
+            text-align: center;
+            padding: 2px 0;
+            text-transform: uppercase;
+        }
+
+        .text-logo-fallback {
+            color: #000;
+            font-weight: 800;
+            font-size: 1.2rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* --- CTA BUTTON --- */
+        .map-btn {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem 3rem;
+            background: var(--brand-blue);
+            color: #000;
+            text-decoration: none;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-radius: 50px;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+            transition: all 0.3s;
+        }
+        .map-btn:hover { transform: translateY(-3px); box-shadow: 0 0 40px rgba(0, 212, 255, 0.6); }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 0, 76, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 0, 76, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 0, 76, 0); }
+        }
+
+        @media (max-width: 768px) {
+            .split-stage { grid-template-columns: 1fr; }
+            .talent-card { height: 500px; }
+            .talent-img { height: 80%; }
+            .event-title { font-size: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-layer"></div>
+
+    <nav>
+        <img src="https://i.postimg.cc/Y0Xmqdsn/Mahaveer_Yuwa_Mandal.png" alt="MYM" class="top-logo" style="filter: brightness(0) invert(1);">
+        <div class="vvip-badge">VVIP</div>
+        <img src="https://i.postimg.cc/T1kWYt4q/ever_green.png" alt="EverGreen" class="top-logo">
+    </nav>
+
+    <header class="hero">
+        <p class="teko-font" style="letter-spacing: 4px; margin-bottom: 10px; color: #ccc;">EVER GREEN PRESENTS</p>
+        
+        <div id="logo-container">
+            <img src="https://i.postimg.cc/SRKhqd80/mymcpl-logo.png" alt="MYMCPL Logo" class="hero-logo">
+        </div>
+
+        <h1 class="teko-font gradient-text event-title">CRICKET PREMIER<br>LEAGUE</h1>
+        <div class="teko-font season-badge">SEASON 4</div>
+
+        <div class="info-grid">
+            <div class="glass-panel info-card">
+                <i class="fas fa-calendar-alt"></i>
+                <div>
+                    <small>DATE</small>
+                    <div style="font-weight: 700;">FRI, 23 JAN 2026</div>
+                </div>
+            </div>
+            <div class="glass-panel info-card">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <small>TIME</small>
+                    <div style="font-weight: 700;">6:00 PM ONWARDS</div>
+                </div>
+            </div>
+            <div class="glass-panel info-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <small>VENUE</small>
+                    <div style="font-weight: 700;">ONE SHOT TURF</div>
+                </div>
+            </div>
+        </div>
+
+        <a href="https://maps.app.goo.gl/eZQByozkEVJ48rVaA" target="_blank" class="map-btn">
+            Open Map Location <i class="fas fa-location-arrow" style="margin-left: 10px;"></i>
+        </a>
+    </header>
+
+    <section class="showdown-section">
+        <h2 class="teko-font" style="text-align: center; font-size: 3rem; margin-bottom: 3rem;">THE OPENING NIGHT</h2>
+        
+        <div class="split-stage">
+            <div class="glass-panel talent-card left">
+                <img src="https://i.postimg.cc/Lsqg4ktf/adrija.png" alt="Adrija Saha" class="talent-img" id="img-adrija">
+                <div class="talent-info">
+                    <div class="talent-role teko-font">STAR PERFORMER</div>
+                    <div class="teko-font talent-name">ADRIJA SAHA</div>
+                </div>
+            </div>
+
+            <div class="glass-panel talent-card right">
+                <img src="https://i.postimg.cc/bvGSY0xn/anchor.png" alt="Anchor Nisha" class="talent-img" id="img-nisha">
+                <div class="talent-info">
+                    <div class="talent-role teko-font">OFFICIAL HOST</div>
+                    <div class="teko-font talent-name">ANCHOR NISHA</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline-section">
+        <div class="mystery-box glass-panel">
+            <h3 class="teko-font" style="font-size: 2.5rem; color: var(--brand-gold);">RUN OF SHOW</h3>
+            <p style="margin: 1.5rem 0; font-size: 1.1rem; opacity: 0.8;">The official timeline is being finalized by the committee.</p>
+            <div style="color: var(--brand-red); font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">
+                <span class="pulse-dot"></span> Announcing Soon
+            </div>
+        </div>
+    </section>
+
+    <section class="sponsors-section">
+        <h2 class="teko-font section-header">OFFICIAL PARTNERS</h2>
+        
+        <div class="logo-grid">
+            <div class="sponsor-tile">
+                <span class="sponsor-caption">Powered By</span>
+                <div class="text-logo-fallback" style="color: #003366;">ASHIKA</div> 
+            </div>
+
+            <div class="sponsor-tile">
+                <span class="sponsor-caption">In Association With</span>
+                <div class="text-logo-fallback" style="color: #d10000; font-family: cursive;">Sweta</div>
+            </div>
+
+            <div class="sponsor-tile">
+                <span class="sponsor-caption">Toss Sponsor</span>
+                <img src="https://i.postimg.cc/4y8hNWS1/Whats_App_Image_2026_01_16_at_2_18_35_PM.jpg" alt="Rose Banquet">
+            </div>
+
+            <div class="sponsor-tile">
+                <span class="sponsor-caption">Health Partner</span>
+                <img src="https://i.postimg.cc/pr0nXs6D/biohm.jpg" alt="Biohm">
+            </div>
+
+            <div class="sponsor-tile">
+                <span class="sponsor-caption">Man of Series</span>
+                <img src="https://i.postimg.cc/nrdQc3Pk/Whats_App_Image_2026_01_16_at_2_18_39_PM.jpg" alt="Stylish">
+            </div>
+
+            <div class="sponsor-tile">
+                <span class="sponsor-caption">Partner</span>
+                <img src="https://i.postimg.cc/mkdF2m53/trans_scan.jpg" alt="Trans Scan">
+            </div>
+
+             <div class="sponsor-tile">
+                <span class="sponsor-caption">MVP Partner</span>
+                <img src="https://i.postimg.cc/FzPJsTBy/share_india.jpg" alt="Share India">
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 2rem; opacity: 0.5; font-size: 0.8rem;">
+        &copy; 2026 MYM Cricket Premier League. All Rights Reserved.<br>
+        Event Managed by Wonder Events & Entertainment
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Hero Entrance
+        const tl = gsap.timeline();
+        tl.from(".hero-logo", { scale: 0, rotation: -10, duration: 1.2, ease: "elastic.out(1, 0.5)" })
+          .from(".event-title", { y: 50, opacity: 0, duration: 0.8 }, "-=0.5")
+          .from(".season-badge", { scale: 2, opacity: 0, duration: 0.5 }, "-=0.3")
+          .from(".info-card", { y: 30, opacity: 0, stagger: 0.1, duration: 0.6 }, "-=0.2");
+
+        // 2. Parallax Background Logic
+        gsap.to(".bg-layer", {
+            yPercent: 20,
+            ease: "none",
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: true
+            }
+        });
+
+        // 3. Performers Slide-In
+        gsap.from(".talent-card.left", {
+            x: -100,
+            opacity: 0,
+            duration: 1,
+            scrollTrigger: {
+                trigger: ".showdown-section",
+                start: "top 70%",
+                end: "top 20%",
+                scrub: 1
+            }
+        });
+
+        gsap.from(".talent-card.right", {
+            x: 100,
+            opacity: 0,
+            duration: 1,
+            scrollTrigger: {
+                trigger: ".showdown-section",
+                start: "top 70%",
+                end: "top 20%",
+                scrub: 1
+            }
+        });
+
+        // 4. Image Pop Effect on Hover (Vanilla JS)
+        document.querySelectorAll('.talent-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                gsap.to(card.querySelector('img'), { scale: 1.1, duration: 0.3 });
+            });
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card.querySelector('img'), { scale: 1, duration: 0.3 });
+            });
+        });
+
+        // 5. Sponsors Reveal
+        gsap.from(".sponsor-tile", {
+            y: 30,
+            opacity: 0,
+            stagger: 0.1,
+            duration: 0.8,
+            scrollTrigger: {
+                trigger: ".logo-grid",
+                start: "top 85%"
+            }
+        });
+    </script>
+</body>
+</html>
